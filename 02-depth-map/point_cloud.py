@@ -46,20 +46,6 @@ def plot_point_cloud(points_3d, step=4):
     print(f"표시한 점 개수: {z.size:,}")
 
 
-def save_comparison():
-    # PPT용으로 입력부터 3D 시각화까지 한 줄에 배치한다.
-    files = ["sample.png", "grayscale.png", "depth_map.png", "point_cloud.png"]
-    titles = ["Original", "Grayscale", "Virtual depth map", "3D point cloud"]
-    fig, axes = plt.subplots(1, 4, figsize=(16, 5), width_ratios=[1, 1, 1, 1.8])
-    fig.subplots_adjust(left=0.01, right=0.99, bottom=0.02, top=0.89, wspace=0.06)
-    for ax, filename, title in zip(axes, files, titles):
-        ax.imshow(plt.imread(BASE_DIR / filename), cmap="gray", vmin=0, vmax=1)
-        ax.set_title(title, fontsize=16, weight="bold", pad=12)
-        ax.set_axis_off()
-    fig.savefig(BASE_DIR / "comparison.png", dpi=200, bbox_inches="tight")
-    plt.close(fig)
-
-
 if __name__ == "__main__":
     image_path = BASE_DIR / "grayscale.png"
     gray = cv2.imread(str(image_path), cv2.IMREAD_GRAYSCALE)
@@ -72,5 +58,4 @@ if __name__ == "__main__":
     print(points_3d[0, :5])  # 첫 번째 행의 5개 좌표
 
     plot_point_cloud(points_3d)
-    save_comparison()
     plt.show()  # 마우스로 회전할 수 있는 3D 그래프 창을 연다.
