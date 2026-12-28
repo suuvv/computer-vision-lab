@@ -1,0 +1,13 @@
+# Local development
+.DS_Store
+.vscode/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+
+# YOLO training data and model checkpoints
+/03-object-detection/runs/
+/03-object-detection/datasets/
+/03-object-detection/*.pt
